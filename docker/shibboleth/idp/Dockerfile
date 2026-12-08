@@ -1,6 +1,6 @@
 FROM tomcat:11-jdk17-temurin
 
-ARG IDP_VERSION=5.2.3
+ARG IDP_VERSION=5.3.0
 RUN curl -fsSL "https://shibboleth.net/downloads/identity-provider/${IDP_VERSION}/shibboleth-identity-provider-${IDP_VERSION}.tar.gz" -o /tmp/idp.tar.gz \
     && mkdir /opt/idp-distribution \
     && tar -xzf /tmp/idp.tar.gz --strip-components=1 -C /opt/idp-distribution \
