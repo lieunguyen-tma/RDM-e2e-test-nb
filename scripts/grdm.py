@@ -570,7 +570,7 @@ async def go_to_profile(page, transition_timeout=30000):
 
 async def verify_user_profile_view_page(
     page,
-    transition_timeout,
+    transition_timeout=30000,
     *,
     expected_projects,
     expected_storage,
@@ -626,7 +626,7 @@ async def verify_user_profile_view_page(
     return activity_number
 
 
-async def verify_user_profile_edit_page(page, data: ProfileEditData):
+async def verify_user_profile_edit_page(page, data: ProfileEditData, transition_timeout=30000):
     social_fields = (
         [{"selector": f'#social input[data-bind="value: {k}"]', "value": v} for k, v in data.social.items()]
         if data.social
@@ -653,11 +653,11 @@ async def verify_user_profile_edit_page(page, data: ProfileEditData):
         ("ID", "#social", social_fields),
     ]
     
-    await expect(page.get_by_role("link", name="プロフィールを表示")).to_be_visible()
+    await expect(page.get_by_role("link", name="プロフィールを表示")).to_be_visible(timeout=transition_timeout)
     
     for tab_name, href, fields in tab_configs:
         await asyncio.sleep(2)
-        await expect(page.locator("ul.nav.nav-tabs").get_by_role("link", name=tab_name)).to_be_visible()
+        await expect(page.locator("ul.nav.nav-tabs").get_by_role("link", name=tab_name)).to_be_visible(timeout=transition_timeout)
         await page.locator(f'a[href="{href}"]').click()
         for field in fields:
             if field.get("all_empty"):
