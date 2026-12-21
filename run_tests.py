@@ -93,6 +93,11 @@ class TestRunner:
         self.registration_provider_name = None
         self.preprint_provider_name = None
         self.collection_provider_name = None
+        # Institutional admin features test
+        self.institutional_admin_features_enabled = False
+        # Own/other-institution user GUIDs (shared by both institutional admin tests)
+        self.institution_user_guid = None
+        self.other_institution_user_guid = None
         # Member display specific parameters
         self.member_display_enabled = False
         # Workflow admin user parameters
@@ -809,6 +814,8 @@ class TestRunner:
                 'institution_id',
                 'other_institution_id',
                 'institution_name',
+                'institution_user_guid',
+                'other_institution_user_guid',
             ]
             if not getattr(self, name, None)
         ]
@@ -837,6 +844,46 @@ class TestRunner:
                 institution_id=self.institution_id,
                 institution_name=self.institution_name,
                 other_institution_id=self.other_institution_id,
+                institution_user_guid=self.institution_user_guid,
+                other_institution_user_guid=self.other_institution_user_guid,
+                skip_failed_test=self.skip_failed_test,
+                exclude_notebooks=self.exclude_notebooks,
+            )
+        )
+
+    def run_institutional_admin_features_tests(self):
+        """Run tests for admin features that institutional admins use for their own institution."""
+        print('\n=== Institutional Admin Features Tests ===')
+
+        if not self.institutional_admin_features_enabled:
+            print('Skipping institutional admin features tests (institutional_admin_features_enabled=false)')
+            return
+
+        missing_params = [
+            name for name in [
+                'idp_name_institutional_admin',
+                'idp_username_institutional_admin',
+                'idp_password_institutional_admin',
+                'institution_name',
+                'institution_user_guid',
+                'other_institution_user_guid',
+            ]
+            if not getattr(self, name, None)
+        ]
+        if missing_params:
+            print('Error: Missing institutional admin features parameters: ' + ', '.join(missing_params))
+            sys.exit(1)
+
+        self.result_notebooks.append(
+            self.run_notebook(
+                '取りまとめ-管理者機能-機関管理者向け機能.ipynb',
+                admin_rdm_url=self.admin_rdm_url,
+                idp_name_institutional_admin=self.idp_name_institutional_admin,
+                idp_username_institutional_admin=self.idp_username_institutional_admin,
+                idp_password_institutional_admin=self.idp_password_institutional_admin,
+                institution_name=self.institution_name,
+                institution_user_guid=self.institution_user_guid,
+                other_institution_user_guid=self.other_institution_user_guid,
                 skip_failed_test=self.skip_failed_test,
                 exclude_notebooks=self.exclude_notebooks,
             )
@@ -954,6 +1001,7 @@ class TestRunner:
         self.run_mapcore_group_tests()
         self.run_wiki_tests()
         self.run_institutional_admin_authorization_tests()
+        self.run_institutional_admin_features_tests()
         self.run_member_display_tests()
 
         result_notebooks = [result_notebook for result_notebook in self.result_notebooks if result_notebook is not None]
