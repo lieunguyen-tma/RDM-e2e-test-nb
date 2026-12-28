@@ -98,6 +98,12 @@ class TestRunner:
         # Own/other-institution user GUIDs (shared by both institutional admin tests)
         self.institution_user_guid = None
         self.other_institution_user_guid = None
+        # RDM user emails test (institutional admin features)
+        self.institution_user_name = None
+        self.institution_user_email = None
+        self.other_institution_user_name = None
+        self.other_institution_user_email = None
+        self.unregistered_email = None
         # Member display specific parameters
         self.member_display_enabled = False
         # Workflow admin user parameters
@@ -867,6 +873,11 @@ class TestRunner:
                 'institution_name',
                 'institution_user_guid',
                 'other_institution_user_guid',
+                'institution_user_name',
+                'institution_user_email',
+                'other_institution_user_name',
+                'other_institution_user_email',
+                'unregistered_email',
             ]
             if not getattr(self, name, None)
         ]
@@ -884,6 +895,11 @@ class TestRunner:
                 institution_name=self.institution_name,
                 institution_user_guid=self.institution_user_guid,
                 other_institution_user_guid=self.other_institution_user_guid,
+                institution_user_name=self.institution_user_name,
+                institution_user_email=self.institution_user_email,
+                other_institution_user_name=self.other_institution_user_name,
+                other_institution_user_email=self.other_institution_user_email,
+                unregistered_email=self.unregistered_email,
                 skip_failed_test=self.skip_failed_test,
                 exclude_notebooks=self.exclude_notebooks,
             )

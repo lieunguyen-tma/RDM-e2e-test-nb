@@ -2285,6 +2285,16 @@ jobs:
         EOF
         fi
 
+        if [ "${INSTITUTIONAL_ADMIN_FEATURES_ENABLED}" = "true" ]; then
+        cat >> base_ci.config.yaml <<'EOF'
+        institution_user_name: 'Test User 2'
+        institution_user_email: 'testuser2@example.com'
+        other_institution_user_name: 'Test User 3'
+        other_institution_user_email: 'testuser3@example.com'
+        unregistered_email: 'unregistered@example.com'
+        EOF
+        fi
+
         args=(ci.config.yaml base_ci.config.yaml)
         if [ "${SHIBBOLETH_ENABLED}" = "true" ]; then
           args+=(--shibboleth)
